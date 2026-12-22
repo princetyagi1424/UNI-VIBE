@@ -8,6 +8,8 @@ UniVibe is a university-only random chat app. Students authenticate with Google 
 - Same-university random matching in video, voice or text mode
 - Realtime text chat
 - Peer-to-peer WebRTC voice/video signalling
+- Student profile editing (display name and HTTPS avatar URL)
+- Incoming voice/video call consent before camera or microphone access
 - Report and block controls
 - Supabase Row Level Security and protected profile fields
 
