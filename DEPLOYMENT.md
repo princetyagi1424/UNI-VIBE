@@ -19,7 +19,7 @@ Optional WebRTC TURN relay:
 
 ## Cloudflare Workers (recommended for the existing workers.dev URL)
 
-The repository includes `wrangler.jsonc`, configured to serve `dist` as a single-page application, and a pinned Wrangler dependency.
+The repository includes `wrangler.jsonc`, configured to serve `dist` as a single-page application, and a pinned Wrangler CLI command.
 
 For Cloudflare Workers Builds, connect `princetyagi1424/UNI-VIBE` and use:
 - Production branch: `main`
@@ -52,7 +52,7 @@ The Vercel project is connected to `princetyagi1424/UNI-VIBE` and uses:
 - Node.js: 22+
 - SPA rewrite: `vercel.json`
 
-The Supabase URL and publishable key have also been configured in Vercel project environment variables. Vercel deployment protection (SSO) is disabled so the public site can be opened without a team login. Git pushes to `main` trigger production deployments.
+The Supabase URL and publishable key have also been configured in Vercel project environment variables. Vercel deployment protection (SSO) is disabled so the public site can be opened without a team login. Git pushes to `main` trigger production deployments. Student profile editing and an incoming-call consent prompt are included in the latest UI.
 
 ## Google OAuth configuration
 
