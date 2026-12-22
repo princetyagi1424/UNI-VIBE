@@ -3,6 +3,7 @@ import type {FormEvent} from 'react';
 import {ArrowRight,Ban,Flag,Headphones,LogOut,MessageCircle,Mic,MicOff,ShieldCheck,Sparkles,Video,VideoOff,X,Save} from 'lucide-react';
 import type {Session} from '@supabase/supabase-js';
 import {supabase,type Profile,type ChatMessage} from './lib/supabase';
+import {getGoogleIdToken} from './lib/firebase';
 
 type Mode='video'|'voice'|'text';
 type Match={id:string;partner:Profile;mode:Mode};
@@ -23,7 +24,7 @@ export default function App(){
  useEffect(()=>{if(!supabase){setLoading(false);return}let alive=true;supabase.auth.getSession().then(async({data,error})=>{if(error)setError(error.message);if(data.session){setSession(data.session);try{await loadProfile(data.session.user.id)}catch(e){setError(e instanceof Error?e.message:'Profile unavailable')}}if(alive)setLoading(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>{setSession(s);if(!s){setProfile(null);setMatch(null);setSearching(false)}else window.setTimeout(()=>loadProfile(s.user.id).catch(e=>setError(e instanceof Error?e.message:'Profile unavailable')),0)});return()=>{alive=false;subscription.unsubscribe()}},[loadProfile]);
  useEffect(()=>{const params=new URLSearchParams(window.location.search);const callbackError=params.get('error_description')||params.get('error');if(callbackError){setError(authErrorText(callbackError));params.delete('error');params.delete('error_description');params.delete('error_code');const query=params.toString();window.history.replaceState({},document.title,window.location.pathname+(query?'?'+query:'')+window.location.hash)}},[]);
  useEffect(()=>{matchRef.current=match},[match]);
- const signIn=async()=>{if(!supabase)return;setError('');try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:new URL('/',window.location.origin).toString(),queryParams:{prompt:'select_account'}}});if(error)setError(authErrorText(error.message))}catch(e){setError(authErrorText(e instanceof Error?e.message:'Google sign-in could not start. Please try again.'))}};
+ const signIn=async()=>{if(!supabase)return;setError('');try{const idToken=await getGoogleIdToken();const {error}=await supabase.auth.signInWithIdToken({provider:'google',token:idToken});if(error)setError(authErrorText(error.message))}catch(e){setError(authErrorText(e instanceof Error?e.message:'Google sign-in could not start. Please try again.'))}};
  const stopMedia=useCallback(()=>{stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;if(localVideo.current)localVideo.current.srcObject=null;setMicOn(true);setCameraOn(true)},[]);
  const leave=async()=>{const active=matchRef.current;matchRef.current=null;setMatch(null);setMessages([]);setReportOpen(false);if(!supabase)return;await supabase.rpc('leave_student_match_queue');if(active)await supabase.from('conversations').update({status:'ended',ended_at:new Date().toISOString()}).eq('id',active.id)};
  const stop=async()=>{token.current++;setSearching(false);setStatus('');stopMedia();await leave()};
