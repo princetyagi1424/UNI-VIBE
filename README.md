@@ -31,7 +31,7 @@ npm run dev
 ## Supabase
 Connected project: `spudchtvutvydxddlqda`.
 
-The original core schema and Google signup trigger are already deployed in this project. The migrations in `supabase/migrations` add protected WebRTC signalling and harden queue, conversation and profile access. They are incremental migrations, not a blank-project bootstrap.
+The original core schema and Google signup trigger are already deployed in this project. The migrations in `supabase/migrations` add protected WebRTC signalling, harden queue/conversation/profile access, and expire abandoned matchmaking entries using a lightweight queue heartbeat. They are incremental migrations, not a blank-project bootstrap.
 
 Current security advisor status: zero findings. Performance advisor may report unused indexes while the app has little/no production traffic.
 
