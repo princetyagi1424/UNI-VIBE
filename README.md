@@ -11,15 +11,13 @@ UniVibe is a university-only random chat app. Students authenticate with Google 
 - Report and block controls
 - Supabase Row Level Security and protected profile fields
 
-## Cloudflare Pages
-- Framework preset: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
-- Root directory: repository root
-- Node.js: 22+
-- Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+## Deployment
+- Cloudflare Workers: `npm run build` then `npm run deploy:cloudflare` (Wrangler config is included).
+- Cloudflare Pages: Vite build command `npm run build`, output directory `dist`.
+- Vercel: connected to `main`, Vite build command `npm run build`, output directory `dist`.
+- Supabase public client settings have safe defaults, so hosting environment variables are optional.
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for OAuth, university-domain approval and Cloudflare configuration.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for provider settings, OAuth and university-domain approval.
 
 ## Local development
 ```bash
