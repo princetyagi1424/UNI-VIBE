@@ -52,7 +52,7 @@ The Vercel project is connected to `princetyagi1424/UNI-VIBE` and uses:
 - Node.js: 22+
 - SPA rewrite: `vercel.json`
 
-The Supabase URL and publishable key have also been configured in Vercel project environment variables. Vercel deployment protection (SSO) is disabled so the public site can be opened without a team login. Git pushes to `main` trigger production deployments. Student profile editing and an incoming-call consent prompt are included in the latest UI.
+The Supabase URL and publishable key have also been configured in Vercel project environment variables. Vercel deployment protection (SSO) is disabled so the public site can be opened without a team login. Git pushes to `main` trigger production deployments.
 
 ## Google OAuth configuration
 
@@ -84,11 +84,24 @@ values ('example.edu', 'Example University', false, false)
 on conflict (domain) do nothing;
 ```
 
+## Referral system and matching unlocks
+
+The incremental migration `20261223130000_referral_unlocks.sql` has been applied to the connected Supabase project.
+
+- Each active student profile receives a unique referral code and a shareable `?ref=CODE` link.
+- Only a newly created account can claim a code. A user cannot refer themselves or attach an existing account to a later-created code.
+- A referral remains pending after sign-up. It becomes completed when the invited student joins their first conversation with another student.
+- One completed referral unlocks the university matching filter. Before that, the student can start within their own university.
+- Two completed referrals unlock the male/female matching preference filter. The student's own age and gender details remain required for onboarding and are not locked.
+- The database enforces both thresholds inside the matchmaking function. Do not give browser clients direct read/write grants on `referral_codes` or `referrals`; the frontend uses authenticated RPC functions only.
+
+When setting up a separate Supabase environment, apply the incremental migration before deploying the frontend.
+
 ## Moderation and operational limits
 
 - Reports are written to `public.student_reports`; review them from Supabase using an administrator account.
 - User blocking is enforced by matchmaking and messaging policies.
 - Text messaging uses Supabase Realtime and Postgres.
 - Voice/video use peer-to-peer WebRTC. STUN is configured as a baseline; some networks require TURN. Calls have not been validated across mobile carrier, campus and corporate NATs.
-- The original core schema already exists in the connected Supabase project. The repository migrations for call signalling and security hardening are incremental, not a full blank-project bootstrap.
+- The original core schema already exists in the connected project. The repository migrations are incremental, not a full blank-project bootstrap.
 - Configure Google OAuth and verify university domains before inviting students.

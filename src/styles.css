@@ -31,3 +31,23 @@ input,select,textarea{width:100%;padding:12px;border:2px solid #c5ccdc;border-ra
 .stage .tile:first-child .tag{max-width:65%}.safety{left:10px;right:auto}
 .unis{max-height:85dvh}.unis ul{list-style:none;margin:0;padding:0;overflow-y:auto}.unis li button{width:100%;justify-content:space-between;text-align:left;border-bottom:1px solid #e6e9f3;border-radius:0}
 @media(max-width:800px){.room{grid-template-rows:1fr 150px}.stage .self{width:28%;aspect-ratio:3/4}.room.text{grid-template-rows:200px 1fr}.room.text .stage{display:block}}
+
+/* Referral progress and locked matching preferences */
+.refer-button{background:#e7ebff;color:#2346c5;white-space:nowrap}
+.refer-button:hover{background:#dce3ff}
+.referrals{width:min(520px,100%);max-height:90dvh;overflow-y:auto;gap:14px}
+.referrals h2{margin:4px 32px 0 0;font-size:25px}
+.ref-intro{margin:0;color:#4b5573;line-height:1.5}
+.ref-link{display:flex;align-items:center;gap:8px;padding:8px;background:#f0f2f8;border-radius:12px;min-width:0}
+.ref-link code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px;color:#303b5a}
+.ref-link button{white-space:nowrap;flex:none}
+.ref-stats{display:flex;justify-content:space-between;align-items:center;padding:4px 0;color:#4b5573}
+.ref-stats b{color:#111830;font-size:17px}
+.ref-step{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e1e5ef;border-radius:12px}
+.ref-number{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e7ebff;color:#2346c5;font-weight:800}
+.ref-step div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ref-step small{color:#69738e}
+.ref-step strong{font-size:12px;color:#7a8399}
+.ref-step strong.unlocked{color:#0d8a43}
+.ref-note{color:#69738e;line-height:1.45}
+@media(max-width:800px){.refer-button{padding:9px 10px}.refer-button span{display:none}.top{gap:7px}.ref-link{align-items:stretch;flex-direction:column}.ref-link button{width:100%}}

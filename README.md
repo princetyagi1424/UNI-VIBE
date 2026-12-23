@@ -11,6 +11,9 @@ UniVibe is a university-only random chat app. Students authenticate with Google 
 - Student profile editing (display name and HTTPS avatar URL)
 - Incoming voice/video call consent before camera or microphone access
 - Report and block controls
+- Friend referral links with one-time attribution and progress tracking
+- First completed referral unlocks university selection; the second unlocks male/female matching preferences
+- A referral completes only after the invited new student starts a conversation with another student
 - Supabase Row Level Security and protected profile fields
 
 ## Deployment
@@ -19,7 +22,7 @@ UniVibe is a university-only random chat app. Students authenticate with Google 
 - Vercel: connected to `main`, Vite build command `npm run build`, output directory `dist`.
 - Supabase public client settings have safe defaults, so hosting environment variables are optional.
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for provider settings, OAuth and university-domain approval.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for provider settings, OAuth, university-domain approval and referral unlock rules.
 
 ## Local development
 ```bash
@@ -31,15 +34,15 @@ npm run dev
 ## Supabase
 Connected project: `spudchtvutvydxddlqda`.
 
-The original core schema and Google signup trigger are already deployed in this project. The migrations in `supabase/migrations` add protected WebRTC signalling, harden queue/conversation/profile access, and expire abandoned matchmaking entries using a lightweight queue heartbeat. They are incremental migrations, not a blank-project bootstrap.
+The original core schema and Google signup trigger are already deployed in this project. The migrations in `supabase/migrations` add protected WebRTC signalling, harden queue/conversation/profile access, expire abandoned matchmaking entries using a lightweight queue heartbeat, and enforce referral-based matching unlocks. They are incremental migrations, not a blank-project bootstrap.
 
-Current security advisor status: zero findings. Performance advisor may report unused indexes while the app has little/no production traffic.
+The referral migration is applied to the connected Supabase project. Do not grant browser clients direct table access to referral records; the UI uses authenticated RPC functions.
 
 ## Before public launch
 - Configure Google OAuth Client ID/Secret in Supabase.
 - Add the final Cloudflare Pages URL to Supabase Auth URL Configuration.
 - Verify university domain ownership before setting `is_verified=true` and `is_active=true`. `gla.ac.in` is currently pending/inactive.
-- Configure and test a TURN relay for reliable calls across restrictive networks.
+- Configure and test a TURN relay for reliable calls.
 - Set up a trusted moderation process to review `student_reports`.
 
 Never expose a Supabase service-role key in the frontend. Do not bypass university-domain verification.
